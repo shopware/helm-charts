@@ -3,6 +3,16 @@ entries:
   composable-frontends:
   - apiVersion: v2
     appVersion: 1.16.0
+    created: "2026-11-30T16:10:44.437196369Z"
+    description: A Helm chart for shopware/frontends
+    digest: 09c2f2ac454eba0ca3cfb830289fd706e8ab5a785fd68c3a954259cade8fe22e
+    name: composable-frontends
+    type: application
+    urls:
+    - https://github.com/shopware/helm-charts/releases/download/composable-frontends-0.2.1/composable-frontends-0.2.1.tgz
+    version: 0.2.1
+  - apiVersion: v2
+    appVersion: 1.16.0
     created: "2026-11-10T12:55:36.115778812Z"
     description: A Helm chart for shopware/frontends
     digest: 2136e1d38b93dfa6520122578e44619096d05b3e6de0c9e39e9b2f4656109c1a
@@ -5902,4 +5912,4 @@ entries:
     urls:
     - https://github.com/shopware/helm-charts/releases/download/shopware-0.0.3/shopware-0.0.3.tgz
     version: 0.0.3
-generated: "2026-11-26T13:54:21.051590596Z"
+generated: "2026-11-30T16:10:44.43745485Z"
