@@ -73,6 +73,16 @@ entries:
     version: 0.1.0
   fastly-operator:
   - apiVersion: v2
+    appVersion: 1.15.1
+    created: "2026-12-03T13:30:02.242797823Z"
+    description: A Helm chart for shopware/fastly-operator
+    digest: 89afdc1784e73aefe5190bbc9ad0df2ea080f7dac3801fdb3c26802bac32fa30
+    name: fastly-operator
+    type: application
+    urls:
+    - https://github.com/shopware/helm-charts/releases/download/fastly-operator-1.15.1/fastly-operator-1.15.1.tgz
+    version: 1.15.1
+  - apiVersion: v2
     appVersion: 1.15.0
     created: "2026-11-13T12:59:34.768736584Z"
     description: A Helm chart for shopware/fastly-operator
@@ -5912,4 +5922,4 @@ entries:
     urls:
     - https://github.com/shopware/helm-charts/releases/download/shopware-0.0.3/shopware-0.0.3.tgz
     version: 0.0.3
-generated: "2026-11-30T16:10:44.43745485Z"
+generated: "2026-12-03T13:30:02.243156324Z"
