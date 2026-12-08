@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.0](https://github.com/shopware/helm-charts/compare/shopware-2.5.0...shopware-2.6.0) (2026-12-08)
+
+
+### Features
+
+* increase timeout for the Sync API. ([#362](https://github.com/shopware/helm-charts/issues/362)) ([f8a1998](https://github.com/shopware/helm-charts/commit/f8a199832f83c7b8bc84dfa079ab8b1d643dbd40))
+
 ## [2.5.0](https://github.com/shopware/helm-charts/compare/shopware-2.4.0...shopware-2.5.0) (2026-11-26)
 
 
