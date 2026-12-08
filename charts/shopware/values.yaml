@@ -148,6 +148,10 @@ store:
     readTimeout: 60s
     # This is the write timeout for the caddy server. Default is 60s.
     writeTimeout: 60s
+    # This is the read timeout for the caddy server sync API. Default is 240s.
+    syncApiReadTimeout: 240s
+    # This is the write timeout for the caddy server sync API. Default is 60s.
+    syncApiWriteTimeout: 60s
 
   cdnURL: "example.com"
 
