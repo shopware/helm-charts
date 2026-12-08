@@ -675,6 +675,16 @@ entries:
     version: 0.2.0
   operator:
   - apiVersion: v2
+    appVersion: 1.13.0
+    created: "2026-12-08T10:26:43.067495218Z"
+    description: A Helm chart for Kubernetes
+    digest: cf5b210aad53a669ced2821119ca21ed8c56df0dcad60985b70b6ec62a24d432
+    name: operator
+    type: application
+    urls:
+    - https://github.com/shopware/helm-charts/releases/download/operator-1.13.0/operator-1.13.0.tgz
+    version: 1.13.0
+  - apiVersion: v2
     appVersion: 1.12.4
     created: "2026-11-12T13:01:57.28685582Z"
     description: A Helm chart for Kubernetes
@@ -5922,4 +5932,4 @@ entries:
     urls:
     - https://github.com/shopware/helm-charts/releases/download/shopware-0.0.3/shopware-0.0.3.tgz
     version: 0.0.3
-generated: "2026-12-03T13:30:02.243156324Z"
+generated: "2026-12-08T10:26:43.068234408Z"
