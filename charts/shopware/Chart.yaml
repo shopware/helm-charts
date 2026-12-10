@@ -60,6 +60,6 @@ dependencies:
 
   - name: opentelemetry-collector
     alias: otel-collector
-    version: 0.108.0
+    version: 0.184.3
     repository: https://open-telemetry.github.io/opentelemetry-helm-charts
     condition: otel-collector.enabled
