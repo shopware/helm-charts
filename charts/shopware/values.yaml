@@ -212,6 +212,8 @@ store:
   # It is not possible to use both. Blackfire and tideways cannot be combined either.
   # otel:
   #   enabled: false
+  #   # For the bundled collector (otel-collector.enabled) use the service of this release:
+  #   # http://<release-name>-otel-collector.<namespace>.svc.cluster.local:4317
   #   exporterEndpoint: http://opentelemetry-collector.opentelemetry-collector.svc.cluster.local:4317
 
   database:
@@ -680,19 +682,23 @@ valkeyworker:
 otel-collector:
   enabled: false
   image:
+    # The contrib distribution is required for the filter processor and prometheus receiver.
+    # The tag is intentionally not pinned: it follows the appVersion of the collector chart,
+    # so the chart-generated config and the collector binary always match.
     repository: "otel/opentelemetry-collector-contrib"
-    tag: "0.111.0"
+    # tag: ""
   mode: deployment
   resources:
     requests:
       memory: "256Mi"
       cpu: "64m"
     limits:
+      # GOMEMLIMIT and the memory_limiter processor are derived from this limit.
       memory: "512Mi"
   config:
     exporters:
       debug: {}
-      otlp:
+      otlp_grpc:
         headers:
           x-scope-orgid: "tenant-{{ .Release.Namespace }}"
         endpoint: tempo.tempo.svc.cluster.local:4317
@@ -704,13 +710,18 @@ otel-collector:
     processors:
       batch:
         timeout: 5s
-        send_batch_size: 1048
+        send_batch_size: 1024
+        send_batch_max_size: 2048
       filter/ottl:
         error_mode: ignore
         traces:
           span:
             - 'name == "GET /api/_info/health-check"'
     receivers:
+      # Shopware only sends OTLP, so the jaeger and zipkin receivers of the collector
+      # chart are removed. Their ports are disabled below as well.
+      jaeger: null
+      zipkin: null
       otlp:
         protocols:
           grpc:
@@ -726,25 +737,26 @@ otel-collector:
                 - targets:
                     - ${env:MY_POD_IP}:8888
     service:
-      telemetry:
-        metrics:
-          address: ${env:MY_POD_IP}:8888
       extensions:
         - health_check
+      # memory_limiter must be the first processor, so the collector starts refusing
+      # data before it runs into the memory limit instead of being OOM killed.
       pipelines:
         logs:
           exporters:
             - debug
-            - otlp
+            - otlp_grpc
           processors:
-            - batch
+            - memory_limiter
             - filter/ottl
+            - batch
           receivers:
             - otlp
         metrics:
           exporters:
             - debug
           processors:
+            - memory_limiter
             - batch
           receivers:
             - otlp
@@ -752,27 +764,23 @@ otel-collector:
         traces:
           exporters:
             - debug
-            - otlp
+            - otlp_grpc
           processors:
-            - batch
+            - memory_limiter
             - filter/ottl
+            - batch
           receivers:
             - otlp
   ports:
-    otlp:
-      enabled: true
-      containerPort: 4317
-      servicePort: 4317
-      hostPort: 4317
-      protocol: TCP
-      # nodePort: 30317
-      appProtocol: grpc
-    otlp-http:
-      enabled: true
-      containerPort: 4318
-      servicePort: 4318
-      hostPort: 4318
-      protocol: TCP
+    # otlp (4317) and otlp-http (4318) are enabled by the collector chart.
+    jaeger-compact:
+      enabled: false
+    jaeger-thrift:
+      enabled: false
+    jaeger-grpc:
+      enabled: false
+    zipkin:
+      enabled: false
     metrics:
       # The metrics port is disabled by default. However you need to enable the port
       # in order to use the ServiceMonitor (serviceMonitor.enabled) or PodMonitor (podMonitor.enabled).
