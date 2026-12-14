@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.7.0](https://github.com/shopware/helm-charts/compare/shopware-2.6.0...shopware-2.7.0) (2026-12-14)
+
+
+### Features
+
+* update otel collector dependency in shopware chart ([832575e](https://github.com/shopware/helm-charts/commit/832575e1c8158eb8a90d0a4cf7ff276dfb29dd16))
+
 ## [2.6.0](https://github.com/shopware/helm-charts/compare/shopware-2.5.0...shopware-2.6.0) (2026-12-08)
 
 
