@@ -79,6 +79,9 @@ serviceAccount:
 service:
   type: ClusterIP
   port: 80
+  # Prefer endpoints in the client's zone (Kubernetes >= 1.34 by default).
+  # On 1.33, enable PreferSameTrafficDistribution or use PreferClose instead.
+  # trafficDistribution: PreferSameZone
 
 container:
   # Port the storefront listens on inside the container
