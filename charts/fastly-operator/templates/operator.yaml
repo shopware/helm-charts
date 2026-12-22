@@ -127,6 +127,7 @@ rules:
   - fastly.shopware.com
   resources:
   - fastlyddosprotections/status
+  - fastlydictionaries/status
   - fastlyngwafassociations/status
   - fastlypurgerequests/status
   - fastlyservices/status
@@ -139,6 +140,7 @@ rules:
 - apiGroups:
   - fastly.shopware.com
   resources:
+  - fastlydictionaries
   - fastlysnippets
   verbs:
   - get
@@ -161,6 +163,89 @@ rules:
   - get
   - list
   - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/component: rbac
+    app.kubernetes.io/created-by: fastly-operator
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: fastly-operator
+    app.kubernetes.io/release-name: '{{ .Release.Name }}'
+    app.kubernetes.io/release-namespace: '{{ .Release.Namespace }}'
+  name: '{{ .Release.Name }}-fastlydictionary-admin-role'
+rules:
+- apiGroups:
+  - fastly.shopware.com
+  resources:
+  - fastlydictionaries
+  verbs:
+  - '*'
+- apiGroups:
+  - fastly.shopware.com
+  resources:
+  - fastlydictionaries/status
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/component: rbac
+    app.kubernetes.io/created-by: fastly-operator
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: fastly-operator
+    app.kubernetes.io/release-name: '{{ .Release.Name }}'
+    app.kubernetes.io/release-namespace: '{{ .Release.Namespace }}'
+  name: '{{ .Release.Name }}-fastlydictionary-editor-role'
+rules:
+- apiGroups:
+  - fastly.shopware.com
+  resources:
+  - fastlydictionaries
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - fastly.shopware.com
+  resources:
+  - fastlydictionaries/status
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/component: rbac
+    app.kubernetes.io/created-by: fastly-operator
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: fastly-operator
+    app.kubernetes.io/release-name: '{{ .Release.Name }}'
+    app.kubernetes.io/release-namespace: '{{ .Release.Namespace }}'
+  name: '{{ .Release.Name }}-fastlydictionary-viewer-role'
+rules:
+- apiGroups:
+  - fastly.shopware.com
+  resources:
+  - fastlydictionaries
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - fastly.shopware.com
+  resources:
+  - fastlydictionaries/status
+  verbs:
+  - get
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
