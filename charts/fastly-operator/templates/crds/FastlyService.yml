@@ -40,6 +40,9 @@ spec:
         - jsonPath: .status.snippetReady
           name: Snippets
           type: string
+        - jsonPath: .status.dictionaryReady
+          name: Dictionaries
+          type: string
         - jsonPath: .status.imageOptimizer.state
           name: Image Optimizer
           type: string
@@ -209,6 +212,29 @@ spec:
                     state:
                       type: string
                   type: object
+                dictionaries:
+                  additionalProperties:
+                    properties:
+                      id:
+                        type: string
+                      message:
+                        type: string
+                      resource:
+                        description: Resource is the FastlyDictionary that uses the dictionary.
+                        type: string
+                      state:
+                        type: string
+                    required:
+                      - resource
+                    type: object
+                  type: object
+                dictionaryErrorHash:
+                  type: string
+                dictionaryErrorMessage:
+                  type: string
+                dictionaryReady:
+                  description: DictionaryReady counts the created dictionaries with synced items of all wanted dictionaries, e.g. "1/2".
+                  type: string
                 domainReady:
                   type: string
                 domains:
