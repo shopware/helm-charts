@@ -153,6 +153,7 @@ jobs:
           }
 
       - name: Run helm install
+        if: steps.filter.outputs.chart == 'true'
         run: |
           # The operator's Deployment can report condition=Available before its
           # validating webhook (port 9443) is actually accepting connections,
@@ -201,6 +202,7 @@ jobs:
           kubectl wait --namespace test --for=delete ingress/test-rustfs --timeout=2m || true
 
       - name: Run helm template
+        if: steps.filter.outputs.chart == 'true'
         run: |
           helm template template charts/shopware --namespace test-template \
             --set rustfs.storageclass.dataStorageSize=100Mi \
