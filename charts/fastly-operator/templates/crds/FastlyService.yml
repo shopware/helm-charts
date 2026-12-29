@@ -158,16 +158,19 @@ spec:
                       type: string
                     hostname:
                       type: string
-                    name:
+                    minTLSVersion:
                       description: |-
                         KeepAliveTime       *int
                         MaxConn             *int
                         MaxTLSVersion       *string
-                        MinTLSVersion       *string
+                      type: string
+                    name:
                       type: string
                     port:
                       description: OverrideHost        *string
                       type: integer
+                    postQuantumKeyExchange:
+                      type: boolean
                     shield:
                       description: https://www.fastly.com/documentation/guides/concepts/shielding/#choosing-a-shield-location
                       type: string
